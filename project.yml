@@ -1,0 +1,49 @@
+name: DiceScan
+options:
+  bundleIdPrefix: com.zaka
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  DiceScan:
+    type: application
+    platform: iOS
+    sources:
+      - path: DiceScan
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zaka.dicescan
+        INFOPLIST_FILE: DiceScan/Info.plist
+        TARGETED_DEVICE_FAMILY: "1"
+    dependencies:
+      - target: DiceScanBroadcast
+        embed: true
+
+  DiceScanBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: DiceScanBroadcast
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zaka.dicescan.broadcast
+        INFOPLIST_FILE: DiceScanBroadcast/Info.plist
+        TARGETED_DEVICE_FAMILY: "1"
+
+schemes:
+  DiceScan:
+    build:
+      targets:
+        DiceScan: all
+    archive:
+      config: Release
